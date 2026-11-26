@@ -1,0 +1,65 @@
+logging:
+  level:
+    cn.sh.lz: warn
+    org.hibernate.SQL: error
+    org.hibernate.type.descriptor.sql.BasicBinder: error
+
+server:
+  address: 127.0.0.1
+  forward-headers-strategy: framework
+  http2:
+    enabled: true
+  port: 8889
+  shutdown: graceful
+
+spring:
+  application:
+    name: sop-be
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      data-source-properties:
+        reWriteBatchedInserts: true
+      keepalive-time: 30000
+      max-lifetime: 1800000
+      maximum-pool-size: 10
+      minimum-idle: 2
+      pool-name: sop-be-hikari
+    password: ${DB_PASSWORD}
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+
+  jackson:
+    default-leniency: false
+    deserialization:
+      fail-on-unknown-properties: true
+    time-zone: UTC
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc.batch_size: 20
+        jdbc.time_zone: UTC
+        order_inserts: true
+        order_updates: true
+    show-sql: false
+
+  sql:
+    init:
+      continue-on-error: false
+      encoding: UTF-8
+      mode: always
+      schema-locations: classpath:schema.sql
+
+springdoc:
+  default-produces-media-type: application/json
+  swagger-ui:
+    display-request-duration: true
+    operations-sorter: alpha
+    tags-sorter: alpha

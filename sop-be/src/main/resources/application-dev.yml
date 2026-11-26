@@ -1,0 +1,21 @@
+logging:
+  level:
+    cn.sh.lz: debug
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
+
+server:
+  address: 0.0.0.0
+  port: 8890
+
+spring:
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+springdoc:
+  cache:
+    disabled: true
+  swagger-ui:
+    try-it-out-enabled: true

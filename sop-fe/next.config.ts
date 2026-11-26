@@ -1,16 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   allowedDevOrigins: [
     "localhost",
     "linkzhang.duckdns.org",
-    "*.duckdns.org",
-    "linkzhang.com",
-    "*.linkzhang.com",
-    "10.0.0.254",
+    "ipv4-link.duckdns.org",
+    "ipv6-link.duckdns.org",
     "127.0.0.1",
-    "192.168.0.254",
-    "*",
+    "10.0.0.254",
+    "172.31.0.1",
+    "172.31.0.5",
+    "::1",
+    "fd00:ac1f:dc::1",
+    "fd00:ac1f:dc::5",
   ],
   crossOrigin: "anonymous",
   images: {
