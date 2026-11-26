@@ -16,11 +16,12 @@ export default function useTodo() {
 
   const createTodo = (content: string) => {
     const item: Todo = {
-      id: uuid(),
+      id: `temp-${uuid()}`,
       content: content.trim(),
       status: false,
       date: new Date().toISOString(),
     };
+    // console.log("temp todo"+JSON.stringify(item,null,2));
     createMutation.mutate({ item });
   };
 

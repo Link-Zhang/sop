@@ -8,3 +8,7 @@ const todoSchema = z.object({
 });
 
 export type Todo = z.infer<typeof todoSchema>;
+
+export const todoCreateSchema = todoSchema.pick({ content: true });
+
+export type TodoCreate = z.infer<typeof todoCreateSchema>;

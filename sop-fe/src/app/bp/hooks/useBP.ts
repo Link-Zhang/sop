@@ -2,14 +2,14 @@
 
 import { v7 as uuid } from "uuid";
 import type { BP } from "@/app/bp/lib/types";
-import useCreateMutation from "@/app/hooks/useCreateMutation";
+import useCreateMutationOld from "@/app/hooks/useCreateMutationOld";
 import useDeleteMutation from "@/app/hooks/useDeleteMutation";
 import useReadMutation from "@/app/hooks/useReadMutation";
 import useUpdateMutation from "@/app/hooks/useUpdateMutation";
 import { API_BP } from "@/app/lib/configs";
 
 export default function useBP() {
-  const createMutation = useCreateMutation<BP>(API_BP);
+  const createMutation = useCreateMutationOld<BP>(API_BP);
   const readMutation = useReadMutation<BP[]>(API_BP);
   const updateMutation = useUpdateMutation<BP>(API_BP);
   const deleteMutation = useDeleteMutation<BP>(API_BP);

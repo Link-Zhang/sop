@@ -1,26 +1,28 @@
 ### GET
-GET http://localhost:3001/todos/
+GET http://localhost:8080/api/todos
+Accept: application/json
+
+### GET
+GET http://localhost:8080/api/todos/01a23ed7-6479-7835-9880-35df783e92b6
 Accept: application/json
 
 ### POST
-POST http://localhost:3001/todos
+POST http://localhost:8080/api/todos
 Content-Type: application/json
 
 {
-  "id": "019f4631-26c5-7005-9ac2-0e743318ba18",
-  "content": "Study",
-  "status": false,
-  "date": "2026-07-09T09:24:14.150Z"
+  "content": "todo-api",
+  "done": "false"
 }
 
 ### PATCH
-PATCH http://localhost:3001/todos/019f4631-26c5-7005-9ac2-0e743318ba18
+PATCH http://localhost:8080/api/todos/01a23ed7-6479-7835-9880-35df783e92b6
 Content-Type: application/json
 
 {
-  "status": true
+  "done": true
 }
 
 ### DELETE
-DELETE http://localhost:3001/todos/019f4631-26c5-7005-9ac2-0e743318ba18
+DELETE http://localhost:8080/api/todos/01a23ee7-8cc6-7b9f-b687-8ccb761dc055
 Accept: application/json

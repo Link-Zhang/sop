@@ -1,0 +1,25 @@
+logging:
+  level:
+    cn.sh.lz: debug
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
+
+spring:
+  application:
+    name: sop-be-test
+
+  datasource:
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 1
+      pool-name: sop-be-hikari-test
+    url: ${DB_URL_TEST}
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      schema-locations: classpath:schema-test.sql

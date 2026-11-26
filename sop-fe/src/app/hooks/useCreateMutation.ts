@@ -17,14 +17,16 @@ export default function useCreateMutation<T extends { id: string }>(
   const { t } = useTranslation();
 
   return useMutation({
-    mutationFn: ({ item }: { item: T }) =>
-      toast
-        .promise(fetcher.post<T>(url, item), {
+    mutationFn: ({ item }: { item: T }) => {
+      const { id: _tempId, ...payload } = item;
+      return toast
+        .promise(fetcher.post<T>(url, payload as unknown as T), {
           error: t("create.error"),
           loading: t("create.loading"),
           success: t("create.success"),
         })
-        .unwrap(),
+        .unwrap();
+    },
     onError: (_err, variables) => {
       queryClient.setQueryData(queryKey, (items: T[] = []) =>
         items.filter((item) => item.id !== variables.item.id),
