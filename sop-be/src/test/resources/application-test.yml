@@ -1,0 +1,29 @@
+api:
+  delay:
+    enabled: false
+
+logging:
+  level:
+    cn.sh.lz: debug
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
+
+spring:
+  application:
+    name: sop-be-test
+
+  datasource:
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 1
+      pool-name: sop-be-hikari-test
+    url: ${DB_URL_TEST:jdbc:postgresql://172.31.0.8:5432/postgres_test}
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      schema-locations: classpath:schema-test.sql

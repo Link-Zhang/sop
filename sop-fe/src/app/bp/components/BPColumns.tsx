@@ -1,11 +1,12 @@
 "use client";
 
+import CellBP from "@/app/bp/components/CellBP";
+import CellHR from "@/app/bp/components/CellHR";
 import type { BP } from "@/app/bp/lib/types";
 import { createAppColumnHelper } from "@/app/hooks/useTable";
 
 const columnHelper = createAppColumnHelper<BP>();
 
-//  todo: fix it
 export const columns = columnHelper.columns([
   columnHelper.display({
     cell: ({ cell }) => <cell.CellSelect />,
@@ -16,23 +17,35 @@ export const columns = columnHelper.columns([
     id: "select",
     size: 36,
   }),
-  columnHelper.accessor("date", {
+  columnHelper.accessor("createdAt", {
     cell: ({ cell }) => <cell.CellDate />,
     header: ({ header }) => <header.HeaderContent />,
-    size: 200,
+    minSize: 116,
   }),
   columnHelper.accessor("sbp", {
-    cell: (info) => info.renderValue(),
+    cell: (info) => (
+      <CellBP
+        axis="sbp"
+        dbp={info.row.original.dbp}
+        sbp={info.row.original.sbp}
+      />
+    ),
     header: ({ header }) => <header.HeaderContent />,
     minSize: 116,
   }),
   columnHelper.accessor("dbp", {
-    cell: (info) => info.renderValue(),
+    cell: (info) => (
+      <CellBP
+        axis="dbp"
+        dbp={info.row.original.dbp}
+        sbp={info.row.original.sbp}
+      />
+    ),
     header: ({ header }) => <header.HeaderContent />,
     minSize: 116,
   }),
   columnHelper.accessor("hr", {
-    cell: (info) => info.renderValue(),
+    cell: (info) => <CellHR hr={info.row.original.hr} />,
     header: ({ header }) => <header.HeaderContent />,
     minSize: 116,
   }),

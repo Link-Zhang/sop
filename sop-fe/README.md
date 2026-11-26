@@ -6,12 +6,12 @@ First, run the development server:
 
 ```bash
 # option:
-npm install -g concurrently json-server@0.17.4 local-ssl-proxy pnpm
+npm install -g pnpm
 # then:
 pnpm install
 # then:
 pnpm dev
 ```
 
-pnpm dlx shadcn@4.23.0 add XXX
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+pnpm dlx shadcn@4.24.1 add alert-dialog button checkbox dialog drawer dropdown-menu field input input-group item label select separator sheet skeleton spinner table tabs textarea tooltip
+Open [http://127.0.0.1:3001](http://localhost:3000) with your browser to see the result.

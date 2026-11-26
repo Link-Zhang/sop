@@ -68,7 +68,7 @@ export const isActive = (pathname: string, value: string) =>
   value === "/" ? pathname === "/" : `${pathname}/`.startsWith(value);
 
 export const makeKeys = (n: number) =>
-  Array.from({ length: n }, () => crypto.randomUUID());
+  Array.from({ length: n }, () => Math.random().toString(36).slice(2));
 
 export const LANGUAGE_CODES = LANGUAGES.map((lang) => lang.code);
 

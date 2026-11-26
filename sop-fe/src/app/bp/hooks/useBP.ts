@@ -1,7 +1,13 @@
 "use client";
 
 import { v7 as uuid } from "uuid";
-import type { BP } from "@/app/bp/lib/types";
+import {
+  type BP,
+  type BPCreate,
+  type BPUpdate,
+  bpCreateSchema,
+  bpUpdateSchema,
+} from "@/app/bp/lib/types";
 import useCreateMutation from "@/app/hooks/useCreateMutation";
 import useDeleteMutation from "@/app/hooks/useDeleteMutation";
 import useReadMutation from "@/app/hooks/useReadMutation";
@@ -14,13 +20,14 @@ export default function useBP() {
   const updateMutation = useUpdateMutation<BP>(API_BP);
   const deleteMutation = useDeleteMutation<BP>(API_BP);
 
-  const createBP = (sbp: number, dbp: number, hr: number) => {
+  const createBP = (input: BPCreate) => {
+    const creates = bpCreateSchema.parse(input);
     const item: BP = {
-      id: uuid(),
-      sbp: sbp,
-      dbp: dbp,
-      hr: hr,
-      date: new Date().toISOString(),
+      id: `temp-${uuid()}`,
+      sbp: creates.sbp,
+      dbp: creates.dbp,
+      hr: creates.hr,
+      createdAt: new Date().toISOString(),
     };
     createMutation.mutate({ item });
   };
@@ -29,7 +36,8 @@ export default function useBP() {
     readMutation.mutate();
   };
 
-  const updateBP = (id: string, updates: Omit<Partial<BP>, "id">) => {
+  const updateBP = (id: string, input: BPUpdate) => {
+    const updates = bpUpdateSchema.parse(input);
     updateMutation.mutate({ id, updates });
   };
 
