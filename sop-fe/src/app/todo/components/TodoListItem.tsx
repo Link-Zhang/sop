@@ -18,7 +18,7 @@ import {
 } from "@/shadcn/components/ui/item";
 
 export default function TodoListItem({ todo }: { todo: Todo }) {
-  const { id, content, status, date } = todo;
+  const { id, content, done, createdAt } = todo;
 
   const { deleteTodo, updateTodo } = useTodo();
   const { i18n } = useTranslation();
@@ -28,15 +28,15 @@ export default function TodoListItem({ todo }: { todo: Todo }) {
     <Item className="flex-nowrap" size="sm" variant="outline">
       <ItemMedia>
         <Checkbox
-          checked={status}
-          onCheckedChange={() => updateTodo(id, { status: !status })}
+          checked={done}
+          onCheckedChange={() => updateTodo(id, { done: !done })}
         />
       </ItemMedia>
       <ItemContent className="min-w-0">
         <ItemTitle
           className={cn(
             "w-full",
-            status && "italic line-through text-muted-foreground",
+            done && "italic line-through text-muted-foreground",
           )}
         >
           <span className="min-w-0 truncate">{content}</span>
@@ -52,7 +52,7 @@ export default function TodoListItem({ todo }: { todo: Todo }) {
           variant="ghost"
         >
           <Trash2 />
-          {formatDate(date, i18n.language)}
+          {formatDate(createdAt, i18n.language)}
         </Button>
       </ItemActions>
     </Item>

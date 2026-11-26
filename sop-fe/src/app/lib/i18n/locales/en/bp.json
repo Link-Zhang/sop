@@ -1,14 +1,12 @@
 {
-  "bpLevel": {
-    "low": "Low",
-    "normal": "Normal",
-    "elevated": "High-Normal",
-    "high": "Grade 1(Mild)",
-    "veryHigh": "Grade 2(Moderate)",
-    "severe": "Grade 3(Severe)",
-    "ish": "Isolated Systolic",
-    "idh": "Isolated Diastolic"
-  },
+  "bpLevel.elevated": "High-Normal",
+  "bpLevel.high": "Grade 1(Mild)",
+  "bpLevel.idh": "Isolated Diastolic",
+  "bpLevel.ish": "Isolated Systolic",
+  "bpLevel.low": "Low",
+  "bpLevel.normal": "Normal",
+  "bpLevel.severe": "Grade 3(Severe)",
+  "bpLevel.veryHigh": "Grade 2(Moderate)",
   "hrLevel": {
     "low": "Low",
     "normal": "Normal",

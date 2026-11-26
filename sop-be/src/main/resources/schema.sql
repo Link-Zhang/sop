@@ -1,0 +1,24 @@
+-- noinspection SqlResolve @ routine/"uuidv7"
+CREATE TABLE IF NOT EXISTS todo
+(
+  id         uuid PRIMARY KEY      DEFAULT uuidv7(),
+  content    varchar(255) NOT NULL,
+  done       boolean      NOT NULL DEFAULT false,
+  created_at timestamptz  NOT NULL DEFAULT now(),
+  CONSTRAINT todo_content_not_blank CHECK (length(btrim(content)) > 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_todo_created_at ON todo (created_at);
+
+-- noinspection SqlResolve @ routine/"uuidv7"
+CREATE TABLE IF NOT EXISTS bp
+(
+  id          uuid PRIMARY KEY     DEFAULT uuidv7(),
+  sbp         smallint    NOT NULL CHECK (sbp BETWEEN 1 AND 299),
+  dbp         smallint    NOT NULL CHECK (dbp BETWEEN 1 AND 299),
+  hr          smallint    NOT NULL CHECK (hr BETWEEN 40 AND 180),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT bp_dbp_lt_sbp CHECK (dbp < sbp)
+);
+
+CREATE INDEX IF NOT EXISTS idx_bp_created_at ON bp (created_at);

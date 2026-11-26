@@ -78,7 +78,7 @@ export default function BPTable() {
           <BPUpsert
             onOpenChange={setCreateOpen}
             open={createOpen}
-            onSave={(v) => createBP(v.sbp, v.dbp, v.hr)}
+            onSave={(v) => createBP({ sbp: v.sbp, dbp: v.dbp, hr: v.hr })}
           />
           <table.TableBatchDelete />
         </div>
@@ -149,7 +149,7 @@ export default function BPTable() {
         data={copyData}
         open={copyOpen}
         onOpenChange={setCopyOpen}
-        onSave={(v) => createBP(v.sbp, v.dbp, v.hr)}
+        onSave={(v) => createBP({ sbp: v.sbp, dbp: v.dbp, hr: v.hr })}
         trigger={null}
       />
       <BPUpsert

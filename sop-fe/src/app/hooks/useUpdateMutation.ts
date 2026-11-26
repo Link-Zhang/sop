@@ -22,7 +22,7 @@ export default function useUpdateMutation<T extends { id: string }>(
       updates,
     }: {
       id: string;
-      updates: Omit<Partial<T>, "id">;
+      updates: Omit<Partial<T>, "id" | "createdAt">;
     }) =>
       toast
         .promise(

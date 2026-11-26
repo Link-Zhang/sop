@@ -12,7 +12,7 @@ import { fetcher } from "@/app/lib/utils";
 export default function useDeleteMutation<
   T extends {
     id: string;
-    date: string;
+    createdAt: string;
   },
 >(url: string, queryKey: QueryKey = [url]) {
   const queryClient = useQueryClient();
@@ -32,7 +32,7 @@ export default function useDeleteMutation<
       if (previous) {
         queryClient.setQueryData(queryKey, (items: T[] = []) =>
           [...items.filter((item) => item.id !== previous.id), previous].sort(
-            (a, b) => a.date.localeCompare(b.date),
+            (a, b) => a.createdAt.localeCompare(b.createdAt),
           ),
         );
       }

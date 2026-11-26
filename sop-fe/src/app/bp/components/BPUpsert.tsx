@@ -4,11 +4,11 @@ import { useForm, useSelector } from "@tanstack/react-form";
 import { ClipboardPenLine, Copy, Edit } from "lucide-react";
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
+import { NUMBER_FIELDS } from "@/app/bp/lib/configs";
 import {
-  type BPForm,
-  BPFormSchema,
+  type BPCreate,
   type BPRecord,
-  NUMBER_FIELDS,
+  bpCreateSchema,
 } from "@/app/bp/lib/types";
 import { numberScope } from "@/app/bp/lib/utils";
 import useMediaQuery from "@/app/hooks/useMediaQuery";
@@ -46,7 +46,7 @@ export default function BPUpsert({
   data?: unknown;
   onOpenChange: (open: boolean) => void;
   open: boolean;
-  onSave: (value: BPForm) => void;
+  onSave: (value: BPCreate) => void;
   trigger?: ReactElement | null;
 }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -61,10 +61,10 @@ export default function BPUpsert({
       sbp: record.sbp,
       dbp: record.dbp,
       hr: record.hr,
-    } as Partial<BPForm>,
-    validators: { onChange: BPFormSchema },
+    } as Partial<BPCreate>,
+    validators: { onChange: bpCreateSchema },
     onSubmit: ({ value }) => {
-      onSave(BPFormSchema.parse(value));
+      onSave(bpCreateSchema.parse(value));
       onOpenChange(false);
     },
   });
@@ -160,7 +160,7 @@ export default function BPUpsert({
           noValidate
         >
           {NUMBER_FIELDS.map((name) => {
-            const { min, max } = numberScope(BPFormSchema.shape[name]);
+            const { min, max } = numberScope(bpCreateSchema.shape[name]);
             const label = t(`header.field.${name}`);
             const placeholder =
               min != null && max != null

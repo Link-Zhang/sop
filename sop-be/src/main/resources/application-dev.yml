@@ -1,0 +1,28 @@
+logging:
+  level:
+    cn.sh.lz: debug
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
+
+server:
+  address: 0.0.0.0
+  port: 4001
+
+spring:
+  datasource:
+    url: ${DB_URL_DEV:jdbc:postgresql://172.31.0.8:5432/postgres_dev}
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      schema-locations: classpath:schema-dev.sql
+
+springdoc:
+  cache:
+    disabled: true
+  swagger-ui:
+    try-it-out-enabled: true

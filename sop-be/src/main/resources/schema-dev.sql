@@ -1,0 +1,58 @@
+DROP TABLE IF EXISTS todo;
+
+-- noinspection SqlResolve @ routine/"uuidv7"
+CREATE TABLE todo
+(
+  id         uuid PRIMARY KEY      DEFAULT uuidv7(),
+  content    varchar(255) NOT NULL,
+  done       boolean      NOT NULL DEFAULT false,
+  created_at timestamptz  NOT NULL DEFAULT now(),
+  CONSTRAINT todo_content_not_blank CHECK (length(btrim(content)) > 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_todo_created_at ON todo (created_at);
+
+INSERT INTO todo
+VALUES ('018f42d8-a389-7000-8000-000000000001', 'dev-1', false, '2024-05-04 09:04:05.001001+00');
+
+INSERT INTO todo
+VALUES ('018f47fe-ff89-7000-8000-000000000002', 'dev-2', true, '2024-05-05 09:04:05.001001+00');
+
+DROP TABLE IF EXISTS bp;
+
+-- noinspection SqlResolve @ routine/"uuidv7"
+CREATE TABLE bp
+(
+  id         uuid PRIMARY KEY     DEFAULT uuidv7(),
+  sbp        smallint    NOT NULL CHECK (sbp BETWEEN 1 AND 299),
+  dbp        smallint    NOT NULL CHECK (dbp BETWEEN 1 AND 299),
+  hr         smallint    NOT NULL CHECK (hr BETWEEN 40 AND 180),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT bp_dbp_lt_sbp CHECK (dbp < sbp)
+);
+
+CREATE INDEX IF NOT EXISTS idx_bp_created_at ON bp (created_at);
+
+INSERT INTO bp
+VALUES ('018f42d8-a389-7000-8000-000000000001', 80, 50, 40, '2024-05-04 09:04:05.001001+00');
+
+INSERT INTO bp
+VALUES ('018f47fe-ff89-7000-8000-000000000002', 90, 60, 60, '2024-05-05 09:04:05.001001+00');
+
+INSERT INTO bp
+VALUES ('018f4d25-5b89-7000-8000-000000000003', 120, 80, 80, '2024-05-06 09:04:05.001001+00');
+
+INSERT INTO bp
+VALUES ('018f524b-b789-7000-8000-000000000004', 140, 90, 100, '2024-05-07 09:04:05.001001+00');
+
+INSERT INTO bp
+VALUES ('018f5772-1389-7000-8000-000000000005', 160, 100, 120, '2024-05-08 09:04:05.001001+00');
+
+INSERT INTO bp
+VALUES ('018f5c98-6f89-7000-8000-000000000006', 180, 110, 140, '2024-05-09 09:04:05.001001+00');
+
+INSERT INTO bp
+VALUES ('018f61be-cb89-7000-8000-000000000007', 105, 90, 75, '2024-05-10 09:04:05.001001+00');
+
+INSERT INTO bp
+VALUES ('018f66e5-2789-7000-8000-000000000008', 140, 70, 65, '2024-05-11 09:04:05.001001+00');

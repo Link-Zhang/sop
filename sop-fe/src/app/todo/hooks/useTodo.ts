@@ -6,7 +6,13 @@ import useDeleteMutation from "@/app/hooks/useDeleteMutation";
 import useReadMutation from "@/app/hooks/useReadMutation";
 import useUpdateMutation from "@/app/hooks/useUpdateMutation";
 import { API_TODO } from "@/app/lib/configs";
-import type { Todo } from "@/app/todo/lib/types";
+import {
+  type Todo,
+  type TodoCreate,
+  type TodoUpdate,
+  todoCreateSchema,
+  todoUpdateSchema,
+} from "@/app/todo/lib/types";
 
 export default function useTodo() {
   const createMutation = useCreateMutation<Todo>(API_TODO);
@@ -14,12 +20,13 @@ export default function useTodo() {
   const updateMutation = useUpdateMutation<Todo>(API_TODO);
   const deleteMutation = useDeleteMutation<Todo>(API_TODO);
 
-  const createTodo = (content: string) => {
+  const createTodo = (input: TodoCreate) => {
+    const creates = todoCreateSchema.parse(input);
     const item: Todo = {
-      id: uuid(),
-      content: content.trim(),
-      status: false,
-      date: new Date().toISOString(),
+      id: `temp-${uuid()}`,
+      content: creates.content,
+      done: creates.done,
+      createdAt: new Date().toISOString(),
     };
     createMutation.mutate({ item });
   };
@@ -28,7 +35,8 @@ export default function useTodo() {
     readMutation.mutate();
   };
 
-  const updateTodo = (id: string, updates: Omit<Partial<Todo>, "id">) => {
+  const updateTodo = (id: string, input: TodoUpdate) => {
+    const updates = todoUpdateSchema.parse(input);
     updateMutation.mutate({ id, updates });
   };
 

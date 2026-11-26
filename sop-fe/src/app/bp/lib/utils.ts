@@ -1,119 +1,30 @@
-// import {
-//   ArrowUpWideNarrow,
-//   ChevronDown,
-//   ChevronsUp,
-//   ChevronUp,
-//   Equal,
-//   Heart,
-//   HeartMinus,
-//   HeartPlus,
-//   HeartPulse,
-//   PanelBottomDashed,
-//   PanelTopDashed,
-//   WavesArrowUp,
-// } from "lucide-react";
-//
-// export const bloodPressureLevels = [
-//   {
-//     bgColor: "bg-blue-500",
-//     dbpLimit: 60,
-//     icon: ChevronDown,
-//     sbpLimit: 90,
-//     text: "bloodPressureLevels.low",
-//     textColor: "text-blue-500",
-//   },
-//   {
-//     bgColor: "bg-green-500",
-//     dbpLimit: 80,
-//     icon: Equal,
-//     sbpLimit: 120,
-//     text: "bloodPressureLevels.normal",
-//     textColor: "text-green-500",
-//   },
-//   {
-//     bgColor: "bg-yellow-500",
-//     dbpLimit: 90,
-//     icon: WavesArrowUp,
-//     sbpLimit: 140,
-//     text: "bloodPressureLevels.elevated",
-//     textColor: "text-yellow-500",
-//   },
-//   {
-//     bgColor: "bg-orange-500",
-//     dbpLimit: 100,
-//     icon: ChevronUp,
-//     sbpLimit: 160,
-//     text: "bloodPressureLevels.high",
-//     textColor: "text-orange-500",
-//   },
-//   {
-//     bgColor: "bg-rose-500",
-//     dbpLimit: 110,
-//     icon: ChevronsUp,
-//     sbpLimit: 180,
-//     text: "bloodPressureLevels.veryHigh",
-//     textColor: "text-rose-500",
-//   },
-//   {
-//     bgColor: "bg-red-500",
-//     dbpLimit: Infinity,
-//     icon: ArrowUpWideNarrow,
-//     sbpLimit: Infinity,
-//     text: "bloodPressureLevels.severe",
-//     textColor: "text-red-500",
-//   },
-// ];
-//
-// export const heartRateLevels = [
-//   {
-//     bgColor: "bg-blue-500",
-//     icon: HeartMinus,
-//     limit: 60,
-//     text: "heartRateLevels.low",
-//     textColor: "text-blue-500",
-//   },
-//   {
-//     bgColor: "bg-green-500",
-//     icon: Heart,
-//     limit: 80,
-//     text: "heartRateLevels.normal",
-//     textColor: "text-green-500",
-//   },
-//   {
-//     bgColor: "bg-yellow-500",
-//     icon: HeartPulse,
-//     limit: 100,
-//     text: "heartRateLevels.elevated",
-//     textColor: "text-yellow-500",
-//   },
-//   {
-//     bgColor: "bg-red-500",
-//     icon: HeartPlus,
-//     limit: Infinity,
-//     text: "heartRateLevels.high",
-//     textColor: "text-red-500",
-//   },
-// ];
-//
-// const ishLevel = {
-//   bgColor: "bg-gray-500",
-//   dbpLimit: 90,
-//   icon: PanelTopDashed,
-//   sbpLimit: 140,
-//   text: "bloodPressureLevels.ish",
-//   textColor: "text-gray-500",
-// };
-//
-// const idhLevel = {
-//   bgColor: "bg-stone-500",
-//   dbpLimit: 90,
-//   icon: PanelBottomDashed,
-//   sbpLimit: 140,
-//   text: "bloodPressureLevels.idh",
-//   textColor: "text-stone-500",
-// };
-
 import z from "zod";
+import { BP_LEVEL, HR_LEVEL, IDH_LEVEL, ISH_LEVEL } from "@/app/bp/lib/configs";
+import type { BPAxis, BPLevel } from "@/app/bp/lib/types";
+
+export function getBPLevel(axis: BPAxis, dbp: number, sbp: number) {
+  const isIDH = dbp >= IDH_LEVEL.dbpLimit && sbp < IDH_LEVEL.sbpLimit;
+  const isISH = dbp < ISH_LEVEL.dbpLimit && sbp >= ISH_LEVEL.sbpLimit;
+  const dbpResult = isIDH ? IDH_LEVEL : getLevel(dbp, "dbpLimit");
+  const sbpResult = isISH ? ISH_LEVEL : getLevel(sbp, "sbpLimit");
+  if (axis === "dbp") return dbpResult;
+  if (axis === "sbp") return sbpResult;
+  return getIndex(dbpResult) >= getIndex(sbpResult) ? dbpResult : sbpResult;
+}
+
+export function getHRLevel(hr: number) {
+  return HR_LEVEL.find((l) => hr < l.limit) ?? HR_LEVEL[HR_LEVEL.length - 1];
+}
+
+function getIndex(l: BPLevel) {
+  return l === IDH_LEVEL || l === ISH_LEVEL
+    ? BP_LEVEL.length
+    : BP_LEVEL.indexOf(l as (typeof BP_LEVEL)[number]);
+}
+
+function getLevel(v: number, key: "dbpLimit" | "sbpLimit") {
+  return BP_LEVEL.find((l) => v < l[key]) ?? BP_LEVEL[BP_LEVEL.length - 1];
+}
 
 export function isNumber(schema: z.ZodType) {
   return unwrap(schema) instanceof z.ZodNumber;

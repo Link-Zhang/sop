@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { fetcher } from "@/app/lib/utils";
 
-export default function useReadMutation<T extends { id: string }[]>(
+export default function useReadMutation<T>(
   url: string,
   queryKey: QueryKey = [url],
 ) {
