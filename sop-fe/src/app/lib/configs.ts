@@ -1,11 +1,10 @@
 import { Moon, Sun, SunMoon } from "lucide-react";
 import { JetBrains_Mono } from "next/font/google";
 
-export const API_BP = "https://linkzhang.duckdns.org:31540/bp" as const;
+export const API_BP = "https://linkzhang.duckdns.org:31588/api/bps" as const;
 
-export const API_TODO = "https://linkzhang.duckdns.org:31540/todo" as const;
-
-// export const COLUMN_VARIANTS = ["date", "range", "select", "text"] as const;
+export const API_TODO =
+  "https://linkzhang.duckdns.org:31588/api/todos" as const;
 
 export const DATE_OPTIONS = {
   year: "2-digit",

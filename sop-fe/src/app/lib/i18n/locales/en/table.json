@@ -1,5 +1,5 @@
 {
-  "header.field.date": "Date",
+  "header.field.createdAt": "Date",
   "header.field.dbp": "DBP",
   "header.field.sbp": "SBP",
   "header.field.hr": "HR",

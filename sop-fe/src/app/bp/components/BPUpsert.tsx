@@ -6,8 +6,8 @@ import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import {
   type BPForm,
-  BPFormSchema,
   type BPRecord,
+  bpFormSchema,
   NUMBER_FIELDS,
 } from "@/app/bp/lib/types";
 import { numberScope } from "@/app/bp/lib/utils";
@@ -62,9 +62,9 @@ export default function BPUpsert({
       dbp: record.dbp,
       hr: record.hr,
     } as Partial<BPForm>,
-    validators: { onChange: BPFormSchema },
+    validators: { onChange: bpFormSchema },
     onSubmit: ({ value }) => {
-      onSave(BPFormSchema.parse(value));
+      onSave(bpFormSchema.parse(value));
       onOpenChange(false);
     },
   });
@@ -160,7 +160,7 @@ export default function BPUpsert({
           noValidate
         >
           {NUMBER_FIELDS.map((name) => {
-            const { min, max } = numberScope(BPFormSchema.shape[name]);
+            const { min, max } = numberScope(bpFormSchema.shape[name]);
             const label = t(`header.field.${name}`);
             const placeholder =
               min != null && max != null

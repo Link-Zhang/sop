@@ -16,7 +16,7 @@ export const columns = columnHelper.columns([
     id: "select",
     size: 36,
   }),
-  columnHelper.accessor("date", {
+  columnHelper.accessor("createdAt", {
     cell: ({ cell }) => <cell.CellDate />,
     header: ({ header }) => <header.HeaderContent />,
     size: 200,

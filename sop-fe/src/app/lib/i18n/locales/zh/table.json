@@ -1,5 +1,5 @@
 {
-  "header.field.date": "日期",
+  "header.field.createdAt": "日期",
   "header.field.dbp": "舒张压",
   "header.field.sbp": "收缩压",
   "header.field.hr": "心率",

@@ -17,7 +17,7 @@ export default function TodoForm() {
   const form = useForm({
     defaultValues: { content: "" },
     onSubmit: ({ formApi, value }) => {
-      createTodo(value.content);
+      createTodo({ content: value.content });
       formApi.reset();
     },
   });
