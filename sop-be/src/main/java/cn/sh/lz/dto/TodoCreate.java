@@ -15,7 +15,7 @@ import javax.validation.constraints.Size;
 public class TodoCreate {
     @NotBlank
     @Schema(description = "Todo Content(1-255 non-blank characters)", example = "postgres")
-    @Size(max = 255)
+    @Size(max = 255, min = 1)
     private String content;
 
     @Schema(defaultValue = "false", description = "Todo Done(true/defaults to false)", example = "false")
